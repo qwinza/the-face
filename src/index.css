@@ -1,0 +1,271 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-cinema-bg: #09090B;
+  --color-cinema-surface: #18181B;
+  --color-cinema-text: #F4F4F5;
+  --color-thriller-red: #DC2626;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #09090B;
+    color: #F4F4F5;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Subtle cinematic film grain / CRT scanlines */
+.cinema-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.015) 0px,
+    rgba(255, 255, 255, 0.015) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+}
+
+/* Soft edge vignette around the 16:9 cinema viewport */
+.cinema-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(9, 9, 11, 0) 48%,
+    rgba(9, 9, 11, 0.42) 80%,
+    rgba(9, 9, 11, 0.88) 100%
+  );
+}
+
+/* Ambient subtle chromatic glitch on the main title */
+.glitch-title {
+  position: relative;
+  display: inline-block;
+  text-shadow: 0 0 32px rgba(220, 38, 38, 0.18);
+}
+
+.glitch-title::before,
+.glitch-title::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.glitch-title::before {
+  color: rgba(220, 38, 38, 0.85);
+  animation: glitch-rgb-left 7s infinite linear;
+}
+
+.glitch-title::after {
+  color: rgba(56, 189, 248, 0.6);
+  animation: glitch-rgb-right 7s infinite linear;
+}
+
+@keyframes glitch-rgb-left {
+  0%, 91%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  92% {
+    opacity: 0.75;
+    transform: translate(-3px, 1px);
+    clip-path: inset(12% 0 65% 0);
+  }
+  93.5% {
+    opacity: 0.55;
+    transform: translate(2px, -1px);
+    clip-path: inset(58% 0 18% 0);
+  }
+  95% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  96.5% {
+    opacity: 0.65;
+    transform: translate(-2px, 0);
+    clip-path: inset(32% 0 44% 0);
+  }
+  98% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+@keyframes glitch-rgb-right {
+  0%, 91.5%, 100% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  92.5% {
+    opacity: 0.65;
+    transform: translate(3px, -1px);
+    clip-path: inset(40% 0 36% 0);
+  }
+  94% {
+    opacity: 0.5;
+    transform: translate(-2px, 1px);
+    clip-path: inset(15% 0 70% 0);
+  }
+  96% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+  97% {
+    opacity: 0.55;
+    transform: translate(2px, 0);
+    clip-path: inset(70% 0 10% 0);
+  }
+  98.5% {
+    opacity: 0;
+    transform: translate(0);
+    clip-path: inset(0 0 100% 0);
+  }
+}
+
+/* Subtle glitch hover for key interactive buttons */
+.btn-glitch:hover {
+  animation: btn-micro-glitch 260ms steps(2, end);
+}
+
+@keyframes btn-micro-glitch {
+  0% {
+    transform: translate(0, 0);
+    box-shadow: 0 0 0 rgba(220, 38, 38, 0);
+  }
+  33% {
+    transform: translate(-1.5px, 0.5px);
+    box-shadow: 2px 0 16px rgba(220, 38, 38, 0.35), -2px 0 8px rgba(56, 189, 248, 0.25);
+  }
+  66% {
+    transform: translate(1.5px, -0.5px);
+    box-shadow: -2px 0 18px rgba(220, 38, 38, 0.4), 2px 0 8px rgba(56, 189, 248, 0.2);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+/* Scene transition / Buffering glitch animation */
+.glitch-transition-bars {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(220, 38, 38, 0.08) 0px,
+      rgba(220, 38, 38, 0.08) 2px,
+      transparent 2px,
+      transparent 6px
+    ),
+    radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.14), rgba(9, 9, 11, 0.96) 72%);
+  animation: signal-flicker 0.9s infinite steps(3, end);
+}
+
+@keyframes signal-flicker {
+  0%, 100% {
+    opacity: 0.96;
+  }
+  33% {
+    opacity: 0.88;
+  }
+  66% {
+    opacity: 0.99;
+  }
+}
+
+.glitch-slice {
+  animation: glitch-slice-shift 1.2s infinite steps(4, end);
+}
+
+@keyframes glitch-slice-shift {
+  0%, 100% {
+    transform: translateX(0);
+    opacity: 0.15;
+  }
+  25% {
+    transform: translateX(-8px);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateX(6px);
+    opacity: 0.1;
+  }
+  75% {
+    transform: translateX(-3px);
+    opacity: 0.28;
+  }
+}
+
+/* Smooth cinematic fade animations */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 340ms ease-out both;
+}
+
+@keyframes urgent-pulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 14px rgba(220, 38, 38, 0.85);
+  }
+  50% {
+    opacity: 0.65;
+    box-shadow: 0 0 24px rgba(220, 38, 38, 1);
+  }
+}
+
+.animate-urgent-bar {
+  animation: urgent-pulse 0.55s ease-in-out infinite;
+}
+
+/* Custom subtle dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090B;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27272A;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3F3F46;
+}
+
